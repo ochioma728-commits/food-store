@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron &amp; Hearth | Wood-Fired Mediterranean Bistro</title>
+  <meta name="description" content="Wood-fired Mediterranean cuisine, handmade saffron pasta, online ordering with live kitchen tracking, and instant table reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p>
+        Use code <button type="button" class="inline-copy-btn" data-copy-promo="HEARTH10" title="Click to copy promo code">HEARTH10</button> for 10% off online orders &bull; Free delivery over $60
+      </p>
+      <div class="announcement-actions">
+        <button type="button" class="text-link-btn" id="openTrackerTopBtn">Track Order</button>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="text-link-btn" id="openPortalTopBtn">Kitchen &amp; Host Portal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Saffron and Hearth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 7C15 12 11 15 11 20a7 7 0 0 0 14 0c0-5-4-8-7-13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 15c-1.8 2.4-3 4.2-3 6a3 3 0 0 0 6 0c0-1.8-1.2-3.6-3-6Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Saffron &amp; Hearth</strong>
+          <small>Wood-Fired Bistro</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#reservations">Reservations</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm hide-mobile" id="openTrackerNavBtn">
+          Track Order
+        </button>
+        <button type="button" class="btn btn-outline btn-sm hide-mobile" id="openPortalNavBtn">
+          Kitchen <span class="badge-pill" id="portalBadge">0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm cart-trigger" id="openCartBtn" aria-label="Open order cart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6 5 3H2"/>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#menu" class="mobile-nav-link">Menu &amp; Order Online</a>
+      <a href="#story" class="mobile-nav-link">Our Story</a>
+      <a href="#reservations" class="mobile-nav-link">Reserve a Table</a>
+      <a href="#reviews" class="mobile-nav-link">Guest Reviews</a>
+      <a href="#visit" class="mobile-nav-link">Visit &amp; Hours</a>
+      <div class="mobile-nav-buttons">
+        <button type="button" class="btn btn-outline btn-block" id="openTrackerMobileBtn">Track Live Order</button>
+        <button type="button" class="btn btn-ghost btn-block" id="openPortalMobileBtn">Kitchen &amp; Host Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="/images/hero-spread.jpg" alt="Candlelit wood-fired Mediterranean feast at Saffron and Hearth" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">Wood-Fired Mediterranean Bistro &bull; Open Daily 5 PM – 10:30 PM</span>
+          <h1>Flame, Saffron &amp; <em>Seasonal Harvest</em></h1>
+          <p class="hero-lead">
+            Hand-rolled saffron pasta, 48-hour fermented flatbreads, and pasture-raised cuts seared over white oak embers. Dine beside the hearth or order hot to your door.
+          </p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary btn-lg">Explore Menu &amp; Order</a>
+            <a href="#reservations" class="btn btn-glass btn-lg">Reserve a Table</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Restaurant highlights">
+          <div class="hero-stat">
+            <span class="hero-stat-value" id="heroRatingVal">5.0 ★</span>
+            <span class="hero-stat-label" id="heroRatingCount">Guest Rated</span>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">850°F</span>
+            <span class="hero-stat-label">White Oak Hearth</span>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">18–25m</span>
+            <span class="hero-stat-label">Fresh Pickup Ready</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pillars Strip -->
+    <section class="pillars">
+      <div class="container pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <div>
+            <h3>Live White-Oak Fire</h3>
+            <p>Every flatbread, sea bass, and lamb chop is kissed by seasoned oak embers for unmistakable smoke and char.</p>
+          </div>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <div>
+            <h3>Handcrafted Daily</h3>
+            <p>Saffron egg tagliatelle, 48-hour sourdough, and wildflower chili honey are prepared fresh each morning.</p>
+          </div>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <div>
+            <h3>Seamless Ordering &amp; Seating</h3>
+            <p>Customize dishes, track live kitchen fire status, or lock in your preferred dining zone in seconds.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Seasonal Kitchen</span>
+            <h2>Curated Menu &amp; Online Ordering</h2>
+          </div>
+          <p class="section-subtitle">
+            Filter by course or dietary preference, customize add-ons, and add directly to your order.
+          </p>
+        </div>
+
+        <!-- Menu Filter Bar -->
+        <div class="menu-controls">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories">
+            <button type="button" class="filter-tab active" data-category="All">All</button>
+            <button type="button" class="filter-tab" data-category="Starters">Starters</button>
+            <button type="button" class="filter-tab" data-category="Wood-Fired Mains">Wood-Fired Mains</button>
+            <button type="button" class="filter-tab" data-category="Handmade Pasta">Handmade Pasta</button>
+            <button type="button" class="filter-tab" data-category="Flatbreads">Flatbreads</button>
+            <button type="button" class="filter-tab" data-category="Desserts">Desserts</button>
+            <button type="button" class="filter-tab" data-category="Craft Drinks">Craft Drinks</button>
+          </div>
+
+          <div class="menu-subcontrols">
+            <div class="dietary-pills" id="dietaryPills" aria-label="Dietary filters">
+              <button type="button" class="diet-pill active" data-dietary="All">All Diets</button>
+              <button type="button" class="diet-pill" data-dietary="V">Vegetarian (V)</button>
+              <button type="button" class="diet-pill" data-dietary="VG">Vegan (VG)</button>
+              <button type="button" class="diet-pill" data-dietary="GF">Gluten-Free (GF)</button>
+              <button type="button" class="diet-pill" data-dietary="Spicy">Spicy</button>
+            </div>
+
+            <div class="search-sort-group">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="search" id="menuSearchInput" placeholder="Search dishes or ingredients..." aria-label="Search menu" />
+              </label>
+              <select id="menuSortSelect" class="select-input" aria-label="Sort menu">
+                <option value="featured">Sort: Chef Featured</option>
+                <option value="popular">Sort: Most Popular</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <!-- Populated dynamically from /api/menu -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Story & Craft Section -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-collage">
+          <figure class="story-img-main">
+            <img src="/images/dish-lamb.jpg" alt="Wood-fired herb-crusted lamb chops over smoked eggplant puree" loading="lazy" />
+          </figure>
+          <figure class="story-img-accent">
+            <img src="/images/dish-pasta.jpg" alt="Handmade saffron tagliatelle with wild mushrooms" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="story-content">
+          <span class="eyebrow">Our Craft &amp; Story</span>
+          <h2>Where Coastal Mediterranean Meets Open Fire</h2>
+          <p>
+            Founded by Chef Matteo Bellini and pastry director Nadia Khoury, Saffron &amp; Hearth grew from a simple obsession: cooking honest regional ingredients over live white-oak coals with zero shortcuts.
+          </p>
+          <p>
+            Our saffron threads arrive from small family cooperatives, our heirloom wheat is milled weekly for blistered sourdough and bronze-extruded pasta, and our dining room is built around an open hearth so every guest feels the warmth of the kitchen.
+          </p>
+          <div class="story-highlights">
+            <div>
+              <strong>100% Pasture &amp; Wild-Caught</strong>
+              <span>Ethically sourced meats and sustainable Mediterranean line-caught seafood.</span>
+            </div>
+            <div>
+              <strong>Chef's Counter Tasting</strong>
+              <span>Reserve one of 8 seats facing the grill for front-row fire &amp; plating.</span>
+            </div>
+          </div>
+          <a href="#reservations" class="btn btn-outline">Book the Chef's Counter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Reservations Section -->
+    <section class="section reservations-section" id="reservations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Dine With Us</span>
+            <h2>Reserve Your Table</h2>
+          </div>
+          <p class="section-subtitle">
+            Real-time seat availability across all four dining zones. Instant confirmation code issued on booking.
+          </p>
+        </div>
+
+        <div class="reservation-layout">
+          <!-- Booking Form Card -->
+          <div class="card reservation-card">
+            <form id="reservationForm" novalidate>
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="resDate">Date</label>
+                  <input type="date" id="resDate" name="date" required />
+                </div>
+                <div class="field">
+                  <label for="resGuests">Party Size</label>
+                  <select id="resGuests" name="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="8">8 Guests</option>
+                    <option value="10">10 Guests</option>
+                    <option value="12">12 Guests</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="resOccasion">Occasion</label>
+                  <select id="resOccasion" name="occasion">
+                    <option value="Dining">Evening Dining</option>
+                    <option value="Date Night">Date Night</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Birthday">Birthday Celebration</option>
+                    <option value="Business">Business Dinner</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>1. Choose Dining Zone</label>
+                <div class="zone-grid" id="zoneSelector">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <div class="field">
+                <label>2. Select Available Time <span class="muted-inline" id="availabilityHint"></span></label>
+                <div class="slot-grid" id="timeSlotGrid">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="resName">Full Name</label>
+                  <input type="text" id="resName" name="guestName" placeholder="Alex Rivera" required />
+                </div>
+                <div class="field">
+                  <label for="resEmail">Email Address</label>
+                  <input type="email" id="resEmail" name="guestEmail" placeholder="alex@example.com" required />
+                </div>
+                <div class="field">
+                  <label for="resPhone">Phone Number</label>
+                  <input type="tel" id="resPhone" name="guestPhone" placeholder="(555) 234-5678" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="resNotes">Dietary Allergies or Table Requests (Optional)</label>
+                <input type="text" id="resNotes" name="notes" placeholder="e.g., Nut allergy, stroller space, celebratory dessert" />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="resSubmitBtn">Confirm Reservation</button>
+              </div>
+              <div class="form-feedback" id="resFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Lookup / Manage Existing Reservation -->
+          <aside class="card lookup-card">
+            <h3>Manage a Reservation</h3>
+            <p class="muted-text">
+              Already booked? Enter your confirmation code (try sample <code>RES-4102</code>) to check status or cancel.
+            </p>
+            <form id="reservationLookupForm" class="inline-form">
+              <input type="text" id="lookupCodeInput" placeholder="e.g. RES-4102" aria-label="Reservation confirmation code" required />
+              <button type="submit" class="btn btn-outline">Look Up</button>
+            </form>
+            <div id="lookupResult" class="lookup-result" hidden></div>
+
+            <div class="dining-hours-box">
+              <h4>Dining Hours</h4>
+              <ul>
+                <li><span>Mon – Thu</span><strong>5:00 PM – 10:00 PM</strong></li>
+                <li><span>Fri – Sat</span><strong>5:00 PM – 11:00 PM</strong></li>
+                <li><span>Sunday</span><strong>4:30 PM – 9:30 PM</strong></li>
+                <li><span>Happy Hour (Bar)</span><strong>5:00 PM – 6:30 PM</strong></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews Section -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Word Around the Table</span>
+            <h2>Guest Reviews &amp; Impressions</h2>
+          </div>
+          <div class="rating-summary-pill">
+            <strong id="avgRatingNum">5.0</strong>
+            <div>
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <small id="reviewCountLabel">3 verified reviews</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-grid" id="reviewsGrid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <form class="card review-form-card" id="reviewForm">
+            <h3>Share Your Experience</h3>
+            <div class="field">
+              <label for="revAuthor">Your Name</label>
+              <input type="text" id="revAuthor" placeholder="Jordan Lee" required />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="revRating">Rating</label>
+                <select id="revRating">
+                  <option value="5">5 Stars — Exceptional</option>
+                  <option value="4">4 Stars — Great</option>
+                  <option value="3">3 Stars — Good</option>
+                  <option value="2">2 Stars — Fair</option>
+                  <option value="1">1 Star — Needs Work</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="revDish">Favorite Dish</label>
+                <input type="text" id="revDish" placeholder="e.g. Saffron Tagliatelle" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="revComment">Your Review</label>
+              <textarea id="revComment" rows="3" placeholder="Tell us about the food, atmosphere, or delivery..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Post Review</button>
+            <div class="form-feedback" id="reviewFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit, Location & Newsletter -->
+    <section class="section visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <span class="eyebrow">Visit Saffron &amp; Hearth</span>
+          <h2>418 Alderbrook Lane, Downtown Arts District</h2>
+          <p>
+            Complimentary valet parking after 5:30 PM on Alderbrook Lane. Two blocks from Central Metro Station. Private dining available for groups up to 24.
+          </p>
+          <div class="contact-chips">
+            <a href="tel:+15552348900" class="contact-chip">
+              <span>Phone:</span> <strong>(555) 234-8900</strong>
+            </a>
+            <a href="mailto:hello@saffronandhearth.com" class="contact-chip">
+              <span>Email:</span> <strong>hello@saffronandhearth.com</strong>
+            </a>
+          </div>
+
+          <form class="newsletter-box" id="newsletterForm">
+            <label for="newsletterEmail">Join Seasonal Supper Club &amp; Chef Wine Dinners</label>
+            <div class="inline-form">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <div class="form-feedback" id="newsletterFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="map-card" aria-label="Neighborhood location details">
+          <div class="map-visual">
+            <div class="map-grid-lines"></div>
+            <div class="map-street-h">Alderbrook Lane</div>
+            <div class="map-street-v">Mercer Ave</div>
+            <div class="map-pin">
+              <span class="pin-pulse"></span>
+              <span class="pin-core"></span>
+              <div class="pin-label">
+                <strong>Saffron &amp; Hearth</strong>
+                <span>418 Alderbrook Ln</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-footer">
+            <span>Pickup Curbside Zone: Marked outside front patio</span>
+            <a href="#reservations" class="text-link">Reserve Table &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Saffron &amp; Hearth</strong>
+        <p class="muted-text">Wood-Fired Mediterranean Bistro &amp; Wine Bar</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#reservations">Reservations</a>
+        <button type="button" class="text-link-btn" id="openTrackerFooterBtn">Track Order</button>
+        <button type="button" class="text-link-btn" id="openPortalFooterBtn">Kitchen &amp; Host Portal</button>
+      </div>
+      <p class="copyright">&copy; 2026 Saffron &amp; Hearth. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Dish Customizer Modal -->
+  <div class="modal-backdrop" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-card dish-modal-card">
+      <button type="button" class="modal-close" data-close-modal="dishModal" aria-label="Close dish details">&times;</button>
+      <div class="dish-modal-body" id="dishModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">Your Order</h2>
+          <p class="muted-text" id="cartSubtitle">Fresh from the hearth</p>
+        </div>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="fulfillment-toggle" role="group" aria-label="Order fulfillment type">
+          <button type="button" class="toggle-opt active" data-fulfillment="pickup">
+            Pickup <span>Free &bull; ~20m</span>
+          </button>
+          <button type="button" class="toggle-opt" data-fulfillment="delivery">
+            Delivery <span>$4.99 (Free $60+)</span>
+          </button>
+        </div>
+
+        <div id="cartItemsList" class="cart-items-list">
+          <!-- Cart items -->
+        </div>
+
+        <div id="cartCheckoutExtras" class="cart-extras" hidden>
+          <!-- Promo Code -->
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Promo code (e.g. HEARTH10)" aria-label="Promo code" />
+            <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+          </div>
+          <div id="promoFeedback" class="small-feedback"></div>
+
+          <!-- Tip Selector -->
+          <div class="tip-section">
+            <label>Kitchen &amp; Courier Tip</label>
+            <div class="tip-pills">
+              <button type="button" class="tip-pill" data-tip="10">10%</button>
+              <button type="button" class="tip-pill active" data-tip="15">15%</button>
+              <button type="button" class="tip-pill" data-tip="20">20%</button>
+              <button type="button" class="tip-pill" data-tip="0">None</button>
+              <input type="number" id="customTipInput" min="0" step="0.5" placeholder="Custom $" aria-label="Custom tip amount" />
+            </div>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="totals-box" id="cartTotalsBox"></div>
+
+          <!-- Customer Checkout Form (Step 1: Contact & Fulfillment) -->
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <h3>1. Checkout Details</h3>
+            <div class="field">
+              <label for="checkoutName">Full Name</label>
+              <input type="text" id="checkoutName" placeholder="Samira Patel" required />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="checkoutEmail">Email</label>
+                <input type="email" id="checkoutEmail" placeholder="samira@example.com" required />
+              </div>
+              <div class="field">
+                <label for="checkoutPhone">Phone</label>
+                <input type="tel" id="checkoutPhone" placeholder="(555) 390-1122" required />
+              </div>
+            </div>
+            <div class="field" id="deliveryAddressField" hidden>
+              <label for="checkoutAddress">Delivery Street Address &amp; Apt</label>
+              <input type="text" id="checkoutAddress" placeholder="742 Alderbrook Way, Apt 4B" />
+            </div>
+            <div class="field">
+              <label for="checkoutSchedule">Timing</label>
+              <select id="checkoutSchedule">
+                <option value="ASAP">ASAP (Kitchen prepares immediately)</option>
+                <option value="In 45 minutes">In 45 minutes</option>
+                <option value="6:30 PM Today">6:30 PM Today</option>
+                <option value="7:30 PM Today">7:30 PM Today</option>
+              </select>
+            </div>
+            <div class="form-feedback" id="checkoutFeedback" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="proceedToPayBtn">
+              Continue to Payment
+            </button>
+          </form>
+
+          <!-- Step 2: Payment Gate before Order Creation -->
+          <form id="paymentForm" class="payment-panel" hidden novalidate>
+            <div class="payment-panel-head">
+              <h3 style="margin:0;">2. Payment</h3>
+              <button type="button" class="text-link-btn" id="backToDetailsBtn" style="font-size:0.84rem;">&larr; Edit Details</button>
+            </div>
+            <div class="payment-method-tabs" role="group" aria-label="Payment method">
+              <button type="button" class="pay-tab active" data-pay-method="card">Credit / Debit Card</button>
+              <button type="button" class="pay-tab" data-pay-method="wallet">Apple Pay / Wallet</button>
+            </div>
+
+            <div id="cardPaymentFields">
+              <div class="card-brand-row">
+                <span class="muted-text" style="font-size:0.8rem;">Card Information <strong id="detectedCardBrand" style="color:var(--accent-hover);"></strong></span>
+                <button type="button" class="demo-card-btn" id="fillDemoCardBtn">Use Demo Card</button>
+              </div>
+              <div class="field">
+                <label for="payCardHolder">Name on Card</label>
+                <input type="text" id="payCardHolder" placeholder="Samira Patel" />
+              </div>
+              <div class="field">
+                <label for="payCardNumber">Card Number</label>
+                <input type="text" id="payCardNumber" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="payExpiry">Expiry (MM/YY)</label>
+                  <input type="text" id="payExpiry" inputmode="numeric" maxlength="5" placeholder="12/28" />
+                </div>
+                <div class="field">
+                  <label for="payCvc">CVC</label>
+                  <input type="text" id="payCvc" inputmode="numeric" maxlength="4" placeholder="842" />
+                </div>
+              </div>
+            </div>
+
+            <div id="walletPaymentFields" hidden>
+              <div class="field">
+                <label for="payWalletType">Select Digital Wallet</label>
+                <select id="payWalletType">
+                  <option value="Apple Pay">Apple Pay (Express)</option>
+                  <option value="Google Pay">Google Pay (Express)</option>
+                </select>
+              </div>
+              <p class="muted-text" style="font-size:0.84rem;margin:0 0 0.75rem;">
+                Tap below to authorize instant wallet payment before your order is sent to the kitchen.
+              </p>
+            </div>
+
+            <div class="form-feedback" id="paymentFeedback" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="confirmPayBtn">
+              Pay &amp; Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Live Order Tracker Modal -->
+  <div class="modal-backdrop" id="trackerModal" hidden role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
+    <div class="modal-card tracker-modal-card">
+      <button type="button" class="modal-close" data-close-modal="trackerModal" aria-label="Close order tracker">&times;</button>
+      <span class="eyebrow">Live Kitchen Feed</span>
+      <h2 id="trackerModalTitle">Track Your Order</h2>
+      <form id="trackerSearchForm" class="inline-form">
+        <input type="text" id="trackerOrderIdInput" placeholder="Enter Order ID (e.g. SH-1001 or 1001)" required />
+        <button type="submit" class="btn btn-primary" id="trackerSubmitBtn">Track</button>
+      </form>
+      <div id="trackerQuickList" class="tracker-quick-list"></div>
+      <div id="trackerResult" class="tracker-result">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Kitchen & Host Portal Modal -->
+  <div class="modal-backdrop" id="portalModal" hidden role="dialog" aria-modal="true" aria-labelledby="portalModalTitle">
+    <div class="modal-card portal-modal-card">
+      <button type="button" class="modal-close" data-close-modal="portalModal" aria-label="Close kitchen portal">&times;</button>
+      <div class="portal-header">
+        <div>
+          <span class="eyebrow">Staff Operations</span>
+          <h2 id="portalModalTitle">Kitchen &amp; Host Portal</h2>
+        </div>
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-portal-tab="orders">Live Orders</button>
+          <button type="button" class="filter-tab" data-portal-tab="reservations">Reservations</button>
+          <button type="button" class="filter-tab" data-portal-tab="stock">Menu Stock (86)</button>
+        </div>
+      </div>
+      <div id="portalContent" class="portal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

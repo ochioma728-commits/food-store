@@ -1,0 +1,14 @@
+{
+  "name": "saffron-and-hearth",
+  "version": "1.0.0",
+  "description": "Saffron & Hearth — Responsive full-stack wood-fired Mediterranean bistro website",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

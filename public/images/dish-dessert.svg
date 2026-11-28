@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2c221e"/>
+      <stop offset="100%" stop-color="#14100e"/>
+    </radialGradient>
+    <radialGradient id="plate" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#241e1b"/>
+      <stop offset="85%" stop-color="#1a1513"/>
+      <stop offset="100%" stop-color="#352a24"/>
+    </radialGradient>
+    <linearGradient id="cakeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b2c14"/>
+      <stop offset="50%" stop-color="#3d1b0a"/>
+      <stop offset="100%" stop-color="#230e04"/>
+    </linearGradient>
+    <linearGradient id="cakeBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6dfa8"/>
+      <stop offset="65%" stop-color="#e8be6b"/>
+      <stop offset="100%" stop-color="#c98e38"/>
+    </linearGradient>
+    <linearGradient id="compote" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d1732"/>
+      <stop offset="100%" stop-color="#3a0817"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="340" rx="260" ry="150" fill="#000000" opacity="0.45"/>
+  <ellipse cx="400" cy="325" rx="250" ry="140" fill="url(#plate)" stroke="#6d5642" stroke-width="2"/>
+  <ellipse cx="400" cy="325" rx="205" ry="110" fill="none" stroke="#c89b54" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Compote swirl -->
+  <path d="M 270 355 Q 340 405 445 385 Q 520 370 535 320 Q 490 340 420 352 Q 330 360 270 355 Z" fill="url(#compote)" opacity="0.92"/>
+  <!-- Cheesecake slice -->
+  <polygon points="315,245 485,205 510,320 325,355" fill="url(#cakeBody)"/>
+  <polygon points="315,245 485,205 425,180 295,215" fill="url(#cakeTop)"/>
+  <path d="M 295 215 L 315 245 L 325 355 L 302 325 Z" fill="#8b4d22"/>
+  <!-- Caramelized edge highlight -->
+  <path d="M 315 245 Q 400 225 485 205" stroke="#d4934a" stroke-width="4" fill="none" opacity="0.65"/>
+  <!-- Roasted figs -->
+  <g transform="translate(260,300)">
+    <ellipse cx="0" cy="0" rx="28" ry="22" fill="#4f1c2e"/>
+    <ellipse cx="0" cy="0" rx="20" ry="15" fill="#9c2c46"/>
+    <circle cx="-4" cy="-2" r="2.2" fill="#f3c677"/>
+    <circle cx="5" cy="3" r="2" fill="#f3c677"/>
+    <circle cx="2" cy="-6" r="1.8" fill="#f3c677"/>
+  </g>
+  <g transform="translate(490,340)">
+    <ellipse cx="0" cy="0" rx="24" ry="18" fill="#4f1c2e"/>
+    <ellipse cx="0" cy="0" rx="17" ry="12" fill="#a8334e"/>
+    <circle cx="0" cy="0" r="2" fill="#f3c677"/>
+    <circle cx="6" cy="-3" r="1.8" fill="#f3c677"/>
+  </g>
+  <!-- Pistachio crumble & saffron threads -->
+  <circle cx="360" cy="365" r="4" fill="#8fb35a"/>
+  <circle cx="378" cy="374" r="3" fill="#a4c96d"/>
+  <circle cx="448" cy="356" r="4.5" fill="#8fb35a"/>
+  <path d="M 382 212 Q 396 202 412 208" stroke="#d94f2b" stroke-width="2" fill="none"/>
+  <path d="M 390 218 Q 405 212 420 215" stroke="#e56238" stroke-width="1.8" fill="none"/>
+  <text x="400" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="4" fill="#c89b54" opacity="0.85">PASTRY &amp; SWEET HEARTH</text>
+</svg>
